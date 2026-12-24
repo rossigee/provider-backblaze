@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Terraform import compatibility
 - Cross-region replication support
 
+## [v0.19.10] - 2026-12-25
+
+### Changed
+- Built with Go 1.27.5 (previously 1.27.4) to clear govulncheck stdlib findings.
+- Bumped Go module dependencies (OpenTelemetry, controller-runtime, and AWS SDK patch/minor updates). Crossplane runtime remains on the rossigee fork `v2.5.0-dev-5`.
+
 ## [0.19.8] - 2026-11-12
 
 ### Changed
