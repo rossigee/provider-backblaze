@@ -16,11 +16,16 @@ This directory contains integration tests that validate the provider against rea
 Set the following environment variables before running tests:
 
 ```bash
+export B2_INTEGRATION_TESTS="true"                   # Required: without it every test is skipped
 export B2_APPLICATION_KEY_ID="K005xxxxxxxxxxxxx"     # Your application key ID
 export B2_APPLICATION_KEY="xxxxxxxxxxxxxxxxxx"       # Your application key secret
 export B2_REGION="us-west-001"                       # Optional: defaults to us-west-001
 export SKIP_CLEANUP="false"                          # Optional: set to "true" to skip cleanup for debugging
 ```
+
+Credentials alone do not run the tests, so `go test ./...` never touches a real
+account by accident. The `make test-integration*` targets set
+`B2_INTEGRATION_TESTS` themselves.
 
 **Important**: Use test credentials with limited permissions to avoid accidental data loss.
 

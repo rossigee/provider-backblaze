@@ -32,7 +32,20 @@ const (
 	testTimeout      = 5 * time.Minute
 	cleanupTimeout   = 30 * time.Second
 	testBucketPrefix = "provider-backblaze-test"
+
+	// optInEnv must be "true" for anything here to run. Credentials alone are
+	// not enough: they are often set for other reasons, and `go test ./...`
+	// would then create and delete resources in a real account.
+	optInEnv = "B2_INTEGRATION_TESTS"
 )
+
+// requireOptIn skips unless the caller asked to run against a real account.
+func requireOptIn(tb testing.TB) {
+	tb.Helper()
+	if os.Getenv(optInEnv) != "true" {
+		tb.Skipf("Skipping: set %s=true to run against a real Backblaze B2 account", optInEnv)
+	}
+}
 
 // TestConfig holds configuration for integration tests.
 // nativeClient uses account-ID credentials (native B2 API).
@@ -53,6 +66,8 @@ type TestConfig struct {
 // S3-compatible API calls in the test suite (bucket operations, policies, etc.).
 // The native B2 API (key management) uses the account-ID credentials directly.
 func setupTestConfig(t *testing.T) *TestConfig {
+	requireOptIn(t)
+
 	nativeKeyID := os.Getenv("B2_APPLICATION_KEY_ID")
 	nativeKey := os.Getenv("B2_APPLICATION_KEY")
 	region := os.Getenv("B2_REGION")
@@ -526,6 +541,7 @@ func BenchmarkBackblazeOperations(b *testing.B) {
 	if testing.Short() {
 		b.Skip("Skipping benchmarks in short mode")
 	}
+	requireOptIn(b)
 
 	config := &TestConfig{
 		ApplicationKeyID: os.Getenv("B2_APPLICATION_KEY_ID"),
