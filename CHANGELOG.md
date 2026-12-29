@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Integration tests run only with `B2_INTEGRATION_TESTS=true`, which `make test-integration` sets. Before, `go test ./...` ran them against the real account whenever B2 credentials were set.
+
 ### Planned
 - Advanced bucket features (lifecycle rules, CORS, encryption)
 - Integration tests with real Backblaze B2 environment

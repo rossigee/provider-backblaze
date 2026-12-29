@@ -125,7 +125,7 @@ test-integration:
 		echo "Error: B2_APPLICATION_KEY_ID and B2_APPLICATION_KEY environment variables must be set"; \
 		exit 1; \
 	fi
-	go test -v ./test/integration/... -timeout 10m
+	B2_INTEGRATION_TESTS=true go test -v ./test/integration/... -timeout 10m
 
 # Run integration tests with cleanup disabled (for debugging)
 test-integration-debug:
@@ -134,7 +134,7 @@ test-integration-debug:
 		echo "Error: B2_APPLICATION_KEY_ID and B2_APPLICATION_KEY environment variables must be set"; \
 		exit 1; \
 	fi
-	SKIP_CLEANUP=true go test -v ./test/integration/... -timeout 10m
+	SKIP_CLEANUP=true B2_INTEGRATION_TESTS=true go test -v ./test/integration/... -timeout 10m
 
 # Run integration test benchmarks
 test-integration-bench:
@@ -143,7 +143,7 @@ test-integration-bench:
 		echo "Error: B2_APPLICATION_KEY_ID and B2_APPLICATION_KEY environment variables must be set"; \
 		exit 1; \
 	fi
-	go test -v ./test/integration/... -bench=. -benchtime=10s -timeout 10m
+	B2_INTEGRATION_TESTS=true go test -v ./test/integration/... -bench=. -benchtime=10s -timeout 10m
 
 .PHONY: submodules run install-crds uninstall-crds install-examples delete-examples test-integration test-integration-debug test-integration-bench
 
